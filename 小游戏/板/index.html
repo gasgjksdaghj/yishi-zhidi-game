@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML5拉杆子过关小游戏代码</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  #backButton {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #00FFFF, #008080);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="score"></div>
+  <canvas id="game" width="375" height="375"></canvas>
+  <div id="introduction">按住鼠标伸出一根棍子</div>
+  <div id="perfect">双倍积分</div>
+  <button id="restart">重新开始</button>
+  <button id="backButton">返回</button> <!-- 新添加的按钮 -->
+</div>
+
+<div id="popup" style="display: none;"><!-- 通关弹窗 -->
+  <img id="popup-background" src="../image/通关背景.png" alt="Popup Background">
+  <img id="replay-button" src="../image/重玩按钮.png" alt="Replay Button">
+  <img id="next-level-button" src="../image/下一关按钮.png" alt="Next Level Button">
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  document.getElementById("backButton").addEventListener("click", function() {
+    window.location.href = "../../GameInterface/index0.html"; // 跳转到另一个 HTML 文件
+  });
+</script>
+
+</body>
+</html>

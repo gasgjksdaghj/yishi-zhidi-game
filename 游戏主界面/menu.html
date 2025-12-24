@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏主菜单</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="../背景音乐/July - Somewhere.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="menu-container">
+        <div class="sidebar">
+            <h1>游戏名称</h1>
+            <div class="progress">
+                <span>关卡进度：</span>
+                <span> 1 </span>
+            </div>
+            <ul class="menu-items">
+                <li><a href="#" id="continueButton">继续游戏</a></li>
+                <li><a href="#">选择地图</a></li>
+                <li><a href="#" id="optionsButton">选项</a></li>
+                <li><a href="#" id="loadButton">读取存档</a></li><!-- 21.57 -->
+                <li><a href="#">退出游戏</a></li>
+            </ul>
+        </div>
+        <a href="../图鉴/index.html" class="corner-image">
+            <img src="图鉴.png" alt="图鉴">
+        </a>
+    </div>
+
+    <!-- Modal Window -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div class="option-item">
+                <label for="volumeControl">调节音量大小:</label>
+                <input type="range" id="volumeControl" min="0" max="100" value="50">
+            </div>
+            <div class="option-item">
+                <h2>开发制作人员名单:</h2>
+                <ul>
+                    <li>葛子健</li>
+                    <li>汤乾能</li>
+                    <li>康赵一</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+     <!-- Load Game Modal 21.57 -->
+     <div id="loadModal" class="modal">
+        <div class="modal-content no-background-image">
+            <span class="close-button">&times;</span>
+            <div class="option-item">
+                <h2>读取存档</h2>
+                <div id="progressBarContainer" style="width: 100%; background-color: #ddd;">
+                    <div id="progressBar" style="width: 0%; height: 30px; background-color: #4CAF50;"></div>
+                </div>
+                <p id="loadStatus">读取中...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const continueButton = document.getElementById("continueButton");
+            continueButton.addEventListener("click", function(event) {
+                event.preventDefault();
+                // 跳转到另一个 HTML 文件
+                window.location.href = "../GameInterface/index0.html";
+            });
+        });
+        //21.57
+        function showLoadModal() {
+            const loadModal = document.getElementById("loadModal");
+            const progressBar = document.getElementById("progressBar");
+            const loadStatus = document.getElementById("loadStatus");
+            loadModal.style.display = "block";
+
+            let width = 0;
+            const interval = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    loadStatus.textContent = "读取成功";
+                    setTimeout(function() {
+                        window.location.href = "../GameInterface/index0.html";
+                    }, 1000); // 1秒后跳转
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                }
+            }, 40); // 4秒内完成进度条
+        }
+
+
+        window.onload = function() {
+            // 等待用户的第一个交互行为来触发音频播放
+            document.addEventListener("click", function() {
+                // 播放音乐
+                document.getElementById("backgroundMusic").play();
+                // 移除事件监听器，确保只触发一次
+                document.removeEventListener("click", arguments.callee);
+            });
+
+            // 获取模态窗口元素
+            var modal = document.getElementById("modal");
+            var optionsButton = document.getElementById("optionsButton");
+            var closeButton = document.getElementsByClassName("close-button")[0];
+            var volumeControl = document.getElementById("volumeControl");
+            var backgroundMusic = document.getElementById("backgroundMusic");
+
+            // 点击选项按钮，显示模态窗口
+            optionsButton.onclick = function() {
+                modal.style.display = "block";
+            }
+
+            // 点击关闭按钮，隐藏模态窗口
+            closeButton.onclick = function() {
+                modal.style.display = "none";
+            }
+
+            // 点击窗口外部，隐藏模态窗口
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+
+            // 音量控制
+            volumeControl.oninput = function() {
+                backgroundMusic.volume = this.value / 100;
+            }
+            // 21.57 
+            loadButton.onclick = function() {
+                showLoadModal();
+            }
+
+            // 关闭读取存档模态窗口 21.57
+            var closeLoadButton = document.getElementsByClassName("close-button")[1];
+            closeLoadButton.onclick = function() {
+                document.getElementById("loadModal").style.display = "none";
+            }
+        };
+    </script>
+
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0,0,0);
+            background-color: rgba(0,0,0,0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            width: 70%; /* 调整宽度 */
+            height: 70%; /* 调整高度 */
+            opacity: 0.8; /* 设置图像透明度为50% */
+            width: 60%; /* 设置弹窗宽度为包含块宽度的 60% */
+            margin: 5% auto; /* 设置上外边距为包含块高度的 5%，左右外边距为自动（使元素居中） */
+            padding: 20px; /* 设置弹窗内容与边框之间的填充为 20 像素 */
+            background-image: url('设置页面背景.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            text-align: center; /* 使弹窗内容居中 */
+            position: relative;
+        }
+        
+        .option-item {
+            margin: 15px 0;
+            margin-top: 160px; /* 添加上边距 */
+            text-align: center;
+        }
+
+        .option-item h2 {
+            margin-top: 0; /* 减少上边距 */
+            margin-bottom: 0; /* 移除下边距 */
+            color: #000000;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        .option-item label,
+        .option-item ul {
+            position: relative;
+            color:#000000;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-align: center;
+            margin-top: 10px; /* 添加上边距 */
+        }
+
+
+        .close-button {
+            color: #aaaaaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none; /* 去除列表项的默认样式 */
+            padding: 0;
+        }
+        .no-background-image { /* 新增的类：去除背景图 */
+            background-image: none !important;
+        }
+        
+        
+    </style>
+</body>
+</html>

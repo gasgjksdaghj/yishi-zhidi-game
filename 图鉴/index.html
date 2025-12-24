@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图鉴界面</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="../背景音乐/你在暮色中 - 落日飞行器 (氛围版).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="container">
+        <h1>植物图鉴</h1>
+        <div class="gallery" id="gallery"></div>
+        <div class="pagination">
+            <button id="prevButton">上一页</button>
+            <button id="nextButton">下一页</button>
+        </div>
+    </div>
+</div>
+<!-- 退出按钮 -->
+<a href="../游戏主界面/menu.html" id="exitButton"><img src="image/退出按钮.png" alt="退出"></a>
+</div>
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <span id="popupCloseButton">&times;</span>
+            <img id="popupImage" src="" alt="">
+            <h2 id="popupTitle"></h2>
+            <p id="popupDescription"></p>
+            <p id="area"></p>
+            <p id="popupDetail"></p> <!-- 详细信息 -->
+            
+        </div>
+    </div>
+    <script>
+        window.onload = function() {
+            // 等待用户的第一个交互行为来触发音频播放
+            document.addEventListener("click", function() {
+                // 播放音乐
+                document.getElementById("backgroundMusic").play();
+                // 移除事件监听器，确保只触发一次
+                document.removeEventListener("click", arguments.callee);
+            });
+        };
+    </script>
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>

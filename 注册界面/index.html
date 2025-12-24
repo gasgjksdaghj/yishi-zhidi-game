@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏注册界面</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const registerForm = document.getElementById("registerForm");
+            registerForm.addEventListener("submit", function(event) {
+                event.preventDefault();
+                // 这里可以添加注册逻辑
+                // 注册成功后跳转到登录界面
+                window.location.href = "../登录界面/index.html";
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <form class="login-form" id="registerForm">
+            <h2>注册一个账号</h2>
+            <div class="input-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">注册</button>
+        </form>
+    </div>
+</body>
+</html>
+
+
+
